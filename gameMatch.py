@@ -1,0 +1,37 @@
+import pygame
+pygame.init()
+screen=pygame.display.set_mode((600,600))
+screen.fill((255,255,255))
+pygame.display.update()
+doors=pygame.image.load("img1.png")
+chess=pygame.image.load("img2.png")
+forsaken=pygame.image.load("img3.png")
+fnaf=pygame.image.load("img4.png")
+screen.blit(doors, (150, 100))
+screen.blit(chess,(150,250))
+screen.blit(forsaken,(150,400))
+screen.blit(fnaf, (150, 550))
+font=pygame.font.SysFont("comicsansms", 36)
+doorsText=font.render("Doors", True, (0,0,0))
+chessText=font.render("Chess", True, (0,0,0))
+forsakenText=font.render("Forsaken", True, (0,0,0))
+fnafText=font.render("FNAF", True, (0,0,0))
+screen.blit(fnafText,(350,100))
+screen.blit(forsakenText,(350,250))
+screen.blit(doorsText,(350,400))
+screen.blit(chessText,(350,550))
+pygame.display.update()
+
+while 1:
+    event=pygame.event.poll()
+    if event.type==pygame.MOUSEBUTTONDOWN:
+        pos=pygame.mouse.get_pos()
+        pygame.draw.circle(screen, (0,0,0),(pos),20,0)
+        pygame.display.update()
+    elif event.type == pygame.MOUSEBUTTONUP:
+        pos2=pygame.mouse.get_pos()
+        pygame.draw.line(screen,(0,0,0),(pos),(pos2),5)
+        pygame.draw.circle(screen, (0,0,0),(pos2),20,0)
+        pygame.display.update()
+    if event.type==pygame.QUIT:
+        pygame.quit()
